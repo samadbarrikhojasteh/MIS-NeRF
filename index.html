@@ -364,6 +364,142 @@
       </figure>
     </section>
 
+
+
+<section id="comparison">
+  <h2>📐 3D Reconstruction Comparison</h2>
+  <p>
+    Qualitative comparison of 3D surface reconstructions across three datasets. Background: surface reconstructed by Nerfacto.
+      Overlay: surface reconstructed by MIS-NeRF, highlighting differences in reconstructed geometry and surface details.
+  <p>
+
+  <div style="
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:15px;
+      width:100%;
+      max-width:1100px;
+      margin:auto;">
+
+    <!-- Dataset 1 -->
+    <div class="comparison-box">
+      <div class="compare">
+        <img src="assets/P1_MIS_NeRF_2.png" class="base-image" alt="MIS-NeRF">
+        <img src="assets/P1_nerfacto_2.png" class="top-image" alt="Nerfacto"
+        style="clip-path: inset(0 0 0 50%);">
+        <div class="divider" style="left:50%;">
+          <span class="arrows">‹ ›</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dataset 2 -->
+    <div class="comparison-box">
+      <div class="compare">
+        <img src="assets/P2_MISnerf_w_tex26.png" class="base-image" alt="MIS-NeRF">
+        <img src="assets/P2_nerfacto_w_tex25.png" class="top-image" alt="Nerfacto"
+        style="clip-path: inset(0 0 0 50%);">
+        <div class="divider" style="left:50%;">
+          <span class="arrows">‹ ›</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dataset 3 -->
+    <div class="comparison-box">
+      <div class="compare">
+        <img src="assets/rigid_MIS_NeRF34.png" class="base-image" alt="Nerfacto">
+        <img src="assets/rigid_nerfacto_35.png" class="top-image" alt="MIS-NeRF"
+        style="clip-path: inset(0 0 0 50%);">
+
+        <div class="divider" style="left:50%;">
+          <span class="arrows">‹ ›</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .comparison-box {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .compare {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    cursor: ew-resize;
+  }
+
+  .compare img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .compare .top-image {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .compare .divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: white;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .compare .arrows {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 20px;
+    padding: 2px 7px 4px;
+    font-size: 23px;
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow: 0 0 3px black;
+  }
+
+  @media (max-width: 650px) {
+    #comparison > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+document.querySelectorAll(".compare").forEach(box => {
+  const top = box.querySelector(".top-image");
+  const divider = box.querySelector(".divider");
+
+  box.addEventListener("mousemove", e => {
+    const rect = box.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100,
+      (e.clientX - rect.left) / rect.width * 100
+    ));
+
+    top.style.clipPath = `inset(0 0 0 ${x}%)`;
+    divider.style.left = x + "%";
+  });
+});
+</script>
+
+
+
+
     <section id="registration">
       <h2>🩺 MIS-NeRF for Registration</h2>
       <p>
@@ -380,6 +516,37 @@
         ICP requires a coarse initialisation, which we provide using Procrustes analysis from a small set of at least 4 manually selected point correspondences, with one-point set specified on the preoperative 3D model and one-point set specified on any MIS image and 
         automatically reconstructed using the intraoperative 3D model. This process does not need to be very accurate since coarsely aligning themodels is enough to bootstrap ICP.
       </p>
+
+    <div style="width:40%; max-width:700px; margin:auto;">
+    <div class="compare">
+        <img src="assets/reconstructed.png" class="base-image" alt="Background">
+
+        <img src="assets/only_recons.png"
+             class="top-image"
+             style="clip-path: inset(0 0 0 50%);"
+             alt="Overlay">
+
+        <div class="divider" style="left:50%;">
+          <span class="arrows">‹ ›</span>
+        </div>
+    </div>
+    </div>
+    <script>
+document.querySelectorAll(".compare").forEach(box => {
+  const top = box.querySelector(".top-image");
+  const divider = box.querySelector(".divider");
+
+  box.addEventListener("mousemove", e => {
+    const rect = box.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100,
+      (e.clientX - rect.left) / rect.width * 100
+    ));
+
+    top.style.clipPath = `inset(0 0 0 ${x}%)`;
+    divider.style.left = x + "%";
+  });
+});
+</script>
     </section>
 
     <footer>
