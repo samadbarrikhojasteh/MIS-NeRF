@@ -513,40 +513,40 @@ document.querySelectorAll(".compare").forEach(box => {
         </div>
       </figure>
             <p>
-        ICP requires a coarse initialisation, which we provide using Procrustes analysis from a small set of at least 4 manually selected point correspondences, with one-point set specified on the preoperative 3D model and one-point set specified on any MIS image and 
-        automatically reconstructed using the intraoperative 3D model. This process does not need to be very accurate since coarsely aligning themodels is enough to bootstrap ICP.
+        ICP requires a coarse initialisation, which we provide using Procrustes analysis from a small set of at least 4 manually selected point correspondences, with one-point set specified on the preoperative 3D model.
+                This process does not need to be very accurate since coarsely aligning themodels is enough to bootstrap ICP.
       </p>
 
-    <div style="width:40%; max-width:700px; margin:auto;">
-    <div class="compare">
-        <img src="assets/reconstructed.png" class="base-image" alt="Background">
+<!--    <div style="width:40%; max-width:700px; margin:auto;">-->
+<!--    <div class="compare">-->
+<!--        <img src="assets/reconstructed.png" class="base-image" alt="Background">-->
 
-        <img src="assets/only_recons.png"
-             class="top-image"
-             style="clip-path: inset(0 0 0 50%);"
-             alt="Overlay">
+<!--        <img src="assets/only_recons.png"-->
+<!--             class="top-image"-->
+<!--             style="clip-path: inset(0 0 0 50%);"-->
+<!--             alt="Overlay">-->
 
-        <div class="divider" style="left:50%;">
-          <span class="arrows">‹ ›</span>
-        </div>
-    </div>
-    </div>
-    <script>
-document.querySelectorAll(".compare").forEach(box => {
-  const top = box.querySelector(".top-image");
-  const divider = box.querySelector(".divider");
+<!--        <div class="divider" style="left:50%;">-->
+<!--          <span class="arrows">‹ ›</span>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    </div>-->
+<!--    <script>-->
+<!--document.querySelectorAll(".compare").forEach(box => {-->
+<!--  const top = box.querySelector(".top-image");-->
+<!--  const divider = box.querySelector(".divider");-->
 
-  box.addEventListener("mousemove", e => {
-    const rect = box.getBoundingClientRect();
-    const x = Math.max(0, Math.min(100,
-      (e.clientX - rect.left) / rect.width * 100
-    ));
+<!--  box.addEventListener("mousemove", e => {-->
+<!--    const rect = box.getBoundingClientRect();-->
+<!--    const x = Math.max(0, Math.min(100,-->
+<!--      (e.clientX - rect.left) / rect.width * 100-->
+<!--    ));-->
 
-    top.style.clipPath = `inset(0 0 0 ${x}%)`;
-    divider.style.left = x + "%";
-  });
-});
-</script>
+<!--    top.style.clipPath = `inset(0 0 0 ${x}%)`;-->
+<!--    divider.style.left = x + "%";-->
+<!--  });-->
+<!--});-->
+<!--</script>-->
     </section>
 
     <footer>
